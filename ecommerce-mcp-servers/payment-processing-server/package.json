@@ -1,0 +1,19 @@
+{
+  "name": "payment-processing-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for payment processing, Stripe integration, and refunds",
+  "main": "mcpServer.js",
+  "type": "module",
+  "scripts": {
+    "start": "node mcpServer.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mcp", "ecommerce", "payments", "stripe", "refunds"],
+  "author": "",
+  "license": "MIT"
+}

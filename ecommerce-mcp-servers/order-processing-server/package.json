@@ -1,0 +1,19 @@
+{
+  "name": "order-processing-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for ecommerce order processing and lifecycle management",
+  "main": "mcpServer.js",
+  "type": "module",
+  "scripts": {
+    "start": "node mcpServer.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mcp", "ecommerce", "orders", "fulfillment"],
+  "author": "",
+  "license": "MIT"
+}
