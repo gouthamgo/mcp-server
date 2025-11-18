@@ -1,0 +1,19 @@
+{
+  "name": "promotions-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for discounts, promotions, and loyalty programs",
+  "main": "mcpServer.js",
+  "type": "module",
+  "scripts": {
+    "start": "node mcpServer.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mcp", "ecommerce", "promotions", "discounts", "loyalty"],
+  "author": "",
+  "license": "MIT"
+}

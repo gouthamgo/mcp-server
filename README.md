@@ -6,10 +6,21 @@ A comprehensive collection of Model Context Protocol (MCP) servers with complete
 
 ## 📚 Overview
 
-This repository contains two production-ready MCP server implementations along with extensive documentation for building your own MCP servers:
+This repository contains **10 production-ready MCP server implementations** along with extensive documentation for building your own MCP servers:
 
+**Demo Servers:**
 1. **AI Shopping Assistant** - Virtual try-on server using Gradio and HuggingFace
 2. **Salesforce Marketing Cloud Integration** - Node.js-based MCP server for SFMC APIs
+
+**Complete Ecommerce Suite (8 specialized servers):**
+3. **Product Catalog** - Product management, search, variants, inventory
+4. **Order Processing** - Order lifecycle, fulfillment, tracking, refunds
+5. **Customer Management** - CRM, loyalty programs, segmentation
+6. **Payment Processing** - Stripe-compatible payments and refunds
+7. **Shipping & Fulfillment** - Multi-carrier rates, labels, tracking
+8. **Analytics** - Sales reports, forecasting, business intelligence
+9. **Reviews & Ratings** - Product reviews, moderation, sentiment
+10. **Promotions & Discounts** - Promo codes, loyalty, automatic discounts
 
 ## 🚀 Quick Start
 
@@ -80,7 +91,9 @@ node mcpServer.js
 
 ## 🛠️ Available MCP Servers
 
-### 1. AI Shopping Assistant
+### Demo Application Servers
+
+#### 1. AI Shopping Assistant
 
 **Purpose:** Virtual try-on functionality using AI
 
@@ -106,7 +119,7 @@ output = client.predict(
 )
 ```
 
-### 2. Salesforce Marketing Cloud MCP Server
+#### 2. Salesforce Marketing Cloud MCP Server
 
 **Purpose:** Integration with Salesforce Marketing Cloud APIs
 
@@ -119,21 +132,68 @@ output = client.predict(
 
 **Technology:** Node.js, Express, MCP SDK
 
-**Architecture:**
+---
+
+### 🛍️ Complete Ecommerce Suite (8 Production-Ready Servers)
+
+**Location:** `ecommerce-mcp-servers/`
+
+A comprehensive collection of specialized MCP servers providing all essential functionality for building complete ecommerce platforms. Each server is standalone and production-ready with detailed documentation.
+
+**[📖 Full Ecommerce Suite Documentation →](ecommerce-mcp-servers/README.md)**
+
+#### Quick Overview:
+
+| Server | Purpose | Tools | Key Features |
+|--------|---------|-------|--------------|
+| **[Product Catalog](ecommerce-mcp-servers/product-catalog-server/)** | Product management | 8 | Search, variants, bulk ops, inventory |
+| **[Order Processing](ecommerce-mcp-servers/order-processing-server/)** | Order lifecycle | 10 | Create, fulfill, cancel, refund, metrics |
+| **[Customer Management](ecommerce-mcp-servers/customer-management-server/)** | CRM & loyalty | 9 | Profiles, segments, loyalty, addresses |
+| **[Payment Processing](ecommerce-mcp-servers/payment-processing-server/)** | Payments & refunds | 9 | Stripe-compatible, intents, methods |
+| **[Shipping](ecommerce-mcp-servers/shipping-server/)** | Fulfillment | 8 | Rates, labels, tracking, validation |
+| **[Analytics](ecommerce-mcp-servers/analytics-server/)** | Business intelligence | 8 | Reports, forecasts, cohorts, funnels |
+| **[Reviews](ecommerce-mcp-servers/reviews-server/)** | Reviews & ratings | 9 | Submit, moderate, sentiment, stats |
+| **[Promotions](ecommerce-mcp-servers/promotions-server/)** | Discounts & loyalty | 10 | Codes, validation, points, analytics |
+
+#### Quick Start Ecommerce Servers:
+
+```bash
+# Install all ecommerce servers
+cd ecommerce-mcp-servers
+for dir in */; do (cd "$dir" && npm install); done
+
+# Run a specific server
+cd product-catalog-server
+node mcpServer.js
 ```
-mcpServer.js         # Main server
-├── lib/
-│   └── tools.js     # Tool discovery
-├── tools/
-│   ├── paths.js     # Tool registry
-│   └── salesforce-developers/
-│       └── salesforce-marketing-cloud-ap-is/
-│           ├── request-sfmc-token.js
-│           ├── get-user-info.js
-│           └── get-base-ur-ls.js
-└── commands/
-    └── tools.js     # CLI commands
+
+#### Example Claude Desktop Config:
+
+```json
+{
+  "mcpServers": {
+    "ecommerce-products": {
+      "command": "node",
+      "args": ["/path/to/ecommerce-mcp-servers/product-catalog-server/mcpServer.js"]
+    },
+    "ecommerce-orders": {
+      "command": "node",
+      "args": ["/path/to/ecommerce-mcp-servers/order-processing-server/mcpServer.js"]
+    },
+    "ecommerce-customers": {
+      "command": "node",
+      "args": ["/path/to/ecommerce-mcp-servers/customer-management-server/mcpServer.js"]
+    }
+  }
+}
 ```
+
+**Use Cases:**
+- **Complete Ecommerce Platform:** Combine all 8 servers for full-featured online store
+- **Headless Commerce:** Use as backend for modern headless implementations
+- **AI Shopping Assistant:** Enable Claude to manage products, orders, customers
+- **Business Intelligence:** Analytics and forecasting with AI insights
+- **Marketing Automation:** Customer segmentation and targeted promotions
 
 ## 🔧 Installation & Setup
 
@@ -354,24 +414,43 @@ Contributions are welcome! Please:
 ```
 mcp-server/
 ├── ai-shopping-assistant/
-│   └── vton_server.py              # Virtual try-on MCP server
+│   └── vton_server.py                      # Virtual try-on MCP server
 ├── postman-mcp-server/
-│   ├── mcpServer.js                # Main SFMC MCP server
-│   ├── index.js                    # CLI entry point
-│   ├── lib/
-│   │   └── tools.js                # Tool discovery
-│   ├── tools/
-│   │   ├── paths.js                # Tool registry
-│   │   └── salesforce-developers/ # SFMC tools
-│   ├── package.json
-│   ├── Dockerfile
-│   └── README.md
-├── HOW_TO_BUILD_MCP_SERVERS.md     # Complete building guide
-├── TROUBLESHOOTING.md              # Problem solving guide
-├── SECURITY.md                     # Security best practices
-├── ADVANCED_PATTERNS.md            # Advanced architectures
-├── TESTING_GUIDE.md                # Testing strategies
-└── README.md                       # This file
+│   ├── mcpServer.js                        # SFMC MCP server
+│   ├── lib/tools.js                        # Tool discovery
+│   └── tools/salesforce-developers/        # SFMC tools
+├── ecommerce-mcp-servers/
+│   ├── README.md                           # Ecommerce suite overview
+│   ├── product-catalog-server/
+│   │   ├── mcpServer.js                    # Product management
+│   │   └── package.json
+│   ├── order-processing-server/
+│   │   ├── mcpServer.js                    # Order lifecycle
+│   │   └── package.json
+│   ├── customer-management-server/
+│   │   ├── mcpServer.js                    # CRM & loyalty
+│   │   └── package.json
+│   ├── payment-processing-server/
+│   │   ├── mcpServer.js                    # Payments & refunds
+│   │   └── package.json
+│   ├── shipping-server/
+│   │   ├── mcpServer.js                    # Shipping & fulfillment
+│   │   └── package.json
+│   ├── analytics-server/
+│   │   ├── mcpServer.js                    # Business intelligence
+│   │   └── package.json
+│   ├── reviews-server/
+│   │   ├── mcpServer.js                    # Reviews & ratings
+│   │   └── package.json
+│   └── promotions-server/
+│       ├── mcpServer.js                    # Discounts & loyalty
+│       └── package.json
+├── HOW_TO_BUILD_MCP_SERVERS.md             # Complete building guide
+├── TROUBLESHOOTING.md                      # Problem solving guide
+├── SECURITY.md                             # Security best practices
+├── ADVANCED_PATTERNS.md                    # Advanced architectures
+├── TESTING_GUIDE.md                        # Testing strategies
+└── README.md                               # This file
 ```
 
 ## 🎯 Use Cases
@@ -403,12 +482,23 @@ MIT License - see individual project files for details.
 
 ## 🔄 Recent Updates
 
+- **2025-11-18:** Added complete ecommerce MCP server suite (8 production-ready servers)
+  - Product Catalog Server - Product management with variants and inventory
+  - Order Processing Server - Complete order lifecycle management
+  - Customer Management Server - CRM with loyalty and segmentation
+  - Payment Processing Server - Stripe-compatible payment processing
+  - Shipping Server - Multi-carrier rates, labels, and tracking
+  - Analytics Server - Sales reports and business intelligence
+  - Reviews Server - Product reviews with sentiment analysis
+  - Promotions Server - Discount codes and loyalty programs
+
 - **2025-11-18:** Added comprehensive documentation suite
   - How to Build MCP Servers guide
   - Troubleshooting guide
   - Security best practices
   - Advanced patterns
   - Testing guide
+
 - **Previous:** Virtual try-on app implementation
 - **Previous:** SFMC MCP server integration
 

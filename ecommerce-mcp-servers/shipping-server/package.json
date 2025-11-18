@@ -1,0 +1,19 @@
+{
+  "name": "shipping-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for shipping rates, fulfillment, and tracking",
+  "main": "mcpServer.js",
+  "type": "module",
+  "scripts": {
+    "start": "node mcpServer.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mcp", "ecommerce", "shipping", "fulfillment", "tracking"],
+  "author": "",
+  "license": "MIT"
+}
