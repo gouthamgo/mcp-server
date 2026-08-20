@@ -6,7 +6,9 @@ A comprehensive collection of Model Context Protocol (MCP) servers with complete
 
 ## 📚 Overview
 
-This repository contains **10 production-ready MCP server implementations** along with extensive documentation for building your own MCP servers:
+This repository contains **10 MCP server implementations** along with extensive documentation for building your own MCP servers.
+
+> **Note on maturity:** the 8 ecommerce servers are **reference implementations**, not a production system. They store data in memory (everything resets on restart), ship with seeded demo records, and have no authentication, persistence, or rate limiting. The analytics server returns fixed sample figures rather than computing over real data. They are built to be read, run, and adapted — swap the storage layer and add auth before putting them in front of real traffic. See [Production Considerations](ecommerce-mcp-servers/README.md#production-considerations).
 
 **Demo Servers:**
 1. **AI Shopping Assistant** - Virtual try-on server using Gradio and HuggingFace
@@ -134,11 +136,11 @@ output = client.predict(
 
 ---
 
-### 🛍️ Complete Ecommerce Suite (8 Production-Ready Servers)
+### 🛍️ Ecommerce Suite (8 Reference Servers, 71 Tools)
 
 **Location:** `ecommerce-mcp-servers/`
 
-A comprehensive collection of specialized MCP servers providing all essential functionality for building complete ecommerce platforms. Each server is standalone and production-ready with detailed documentation.
+A collection of specialized MCP servers covering the core domains of an ecommerce platform. Each server is standalone, runs on its own, and is documented individually. All 8 are in-memory reference implementations — see the maturity note above.
 
 **[📖 Full Ecommerce Suite Documentation →](ecommerce-mcp-servers/README.md)**
 
@@ -331,21 +333,30 @@ if __name__ == "__main__":
 
 ## 🧪 Testing
 
-Run tests for the servers:
+The ecommerce suite ships with a smoke test that boots each server, performs the
+MCP handshake, lists its tools, and runs happy-path calls against the seeded data:
 
 ```bash
-# Node.js server tests
-cd postman-mcp-server
-npm test
-
-# With coverage
-npm run test:coverage
-
-# Load testing
-npm run test:load
+cd ecommerce-mcp-servers
+for dir in */; do (cd "$dir" && npm install); done
+node smoke-test.mjs
 ```
 
-See the [Testing Guide](TESTING_GUIDE.md) for comprehensive testing strategies.
+Expected output:
+
+```
+PASS  product-catalog-server (8 tools)
+PASS  order-processing-server (10 tools)
+...
+8 servers, 71 tools, 0 failures
+```
+
+The other servers (`postman-mcp-server`, `ai-shopping-assistant`) have no
+automated tests yet — test them manually with Postman Desktop or Claude Desktop.
+
+[TESTING_GUIDE.md](TESTING_GUIDE.md) is a **reference for strategies you can
+adopt**; the unit/integration/load suites it describes are patterns to copy, not
+suites that currently exist in this repository.
 
 ## 🐳 Docker Deployment
 
@@ -482,7 +493,7 @@ MIT License - see individual project files for details.
 
 ## 🔄 Recent Updates
 
-- **2025-11-18:** Added complete ecommerce MCP server suite (8 production-ready servers)
+- **2026-08-20:** Added ecommerce MCP server suite (8 reference servers, 71 tools, smoke-tested)
   - Product Catalog Server - Product management with variants and inventory
   - Order Processing Server - Complete order lifecycle management
   - Customer Management Server - CRM with loyalty and segmentation
@@ -492,7 +503,7 @@ MIT License - see individual project files for details.
   - Reviews Server - Product reviews with sentiment analysis
   - Promotions Server - Discount codes and loyalty programs
 
-- **2025-11-18:** Added comprehensive documentation suite
+- **2026-08-20:** Added documentation suite
   - How to Build MCP Servers guide
   - Troubleshooting guide
   - Security best practices

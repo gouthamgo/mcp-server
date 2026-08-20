@@ -1,6 +1,13 @@
 # Order Processing MCP Server
 
-Complete order lifecycle management for ecommerce platforms with fulfillment, tracking, and refund capabilities.
+Order lifecycle management with fulfillment, tracking, and refunds. **10 tools.**
+
+> Reference implementation: orders live in an in-memory `Map` and are lost on
+> restart. One demo order (`1001`) is seeded. No authentication — anything can
+> call `cancel_order` or `refund_order`. Tax is hardcoded at 9% and shipping
+> defaults to $9.99; the `notifyCustomer` flags return a confirmation string but
+> send no email.
+> See the [suite README](../README.md#maturity-reference-implementations).
 
 ## Features
 

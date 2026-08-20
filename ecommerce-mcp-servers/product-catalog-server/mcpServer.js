@@ -395,6 +395,13 @@ async function createProduct(args) {
   const id = String(nextProductId++);
   const now = new Date().toISOString();
 
+  // Assign an id to any variant supplied without one, otherwise
+  // update_variant_stock has no handle to address it by.
+  const variantsWithIds = variants.map((variant, index) => ({
+    ...variant,
+    id: variant.id || `v${index + 1}`
+  }));
+
   const product = {
     id,
     sku,
@@ -404,7 +411,7 @@ async function createProduct(args) {
     compareAtPrice,
     category,
     tags,
-    variants,
+    variants: variantsWithIds,
     images,
     status,
     createdAt: now,

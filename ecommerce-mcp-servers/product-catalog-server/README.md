@@ -1,6 +1,11 @@
 # Product Catalog MCP Server
 
-Comprehensive product management server for ecommerce platforms with CRUD operations, search, filtering, and bulk operations.
+Product management with CRUD operations, search, filtering, and bulk operations. **8 tools.**
+
+> Reference implementation: products live in an in-memory `Map` and are lost on
+> restart. One demo product (`TSHIRT-001`) is seeded. No authentication — anything
+> can call `delete_product`.
+> See the [suite README](../README.md#maturity-reference-implementations).
 
 ## Features
 

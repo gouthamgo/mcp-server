@@ -107,7 +107,8 @@ const tools = [
       properties: {
         code: { type: "string" },
         orderId: { type: "string" },
-        orderTotal: { type: "number" }
+        orderTotal: { type: "number" },
+        customerId: { type: "string", description: "Required to enforce per-customer usage limits" }
       },
       required: ["code", "orderId", "orderTotal"]
     }
@@ -242,7 +243,8 @@ async function createDiscountCode(args) {
     usageLimit,
     usageLimitPerCustomer,
     usageCount: 0,
-    customerUsage: new Map(),
+    // Plain object rather than a Map so the record survives JSON serialization.
+    customerUsage: {},
     startsAt,
     expiresAt,
     status: 'active',
@@ -304,7 +306,7 @@ async function validateDiscountCode(args) {
 
   // Check per-customer usage limit
   if (customerId && discount.usageLimitPerCustomer) {
-    const customerUses = discount.customerUsage.get(customerId) || 0;
+    const customerUses = discount.customerUsage?.[customerId] || 0;
     if (customerUses >= discount.usageLimitPerCustomer) {
       return {
         valid: false,
@@ -341,10 +343,11 @@ async function validateDiscountCode(args) {
 }
 
 async function applyDiscount(args) {
-  const { code, orderId, orderTotal } = args;
+  const { code, orderId, orderTotal, customerId } = args;
 
   const validation = await validateDiscountCode({
     code,
+    customerId,
     cartTotal: orderTotal
   });
 
@@ -354,6 +357,11 @@ async function applyDiscount(args) {
 
   const discount = discountCodes.get(code.toUpperCase());
   discount.usageCount++;
+  // Record per-customer usage so usageLimitPerCustomer is enforced on reuse.
+  if (customerId) {
+    discount.customerUsage = discount.customerUsage || {};
+    discount.customerUsage[customerId] = (discount.customerUsage[customerId] || 0) + 1;
+  }
   discountCodes.set(code.toUpperCase(), discount);
 
   return {

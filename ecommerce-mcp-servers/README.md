@@ -1,10 +1,26 @@
 # Ecommerce MCP Servers
 
-A comprehensive suite of 8 production-ready MCP servers for building complete ecommerce platforms with AI integration.
+A suite of 8 MCP servers (71 tools total) covering the core domains of an ecommerce platform.
+
+## Maturity: reference implementations
+
+These servers are built to be **read, run, and adapted** — not deployed as-is. Every one of them:
+
+- **Stores data in memory.** All state is lost when the process exits. There is no database.
+- **Ships with seeded demo records** (one product, one order, one customer, one review, one discount code) so tools return something useful immediately.
+- **Has no authentication, authorization, or rate limiting.** Any client that can reach the server can call any tool.
+- **Stubs out external integrations.** No real Stripe charges, no real carrier APIs, no real shipping labels.
+
+Two servers additionally return **fixed sample figures rather than computed results**:
+
+- **`analytics-server`** — every tool returns hardcoded numbers. `get_sales_report` reports the same revenue regardless of the date range you pass; `get_conversion_funnel`, `get_cohort_analysis`, and `get_cart_abandonment` return static tables. Treat these as response-shape examples showing what the tools *would* return, not as analysis.
+- **`shipping-server`** — rates come from a small hardcoded table, not live carrier quotes. Tracking numbers and label URLs are generated strings that point nowhere.
+
+See [Production Considerations](#production-considerations) for what to replace.
 
 ## 🛍️ Overview
 
-This collection provides all the essential tools needed to build, manage, and scale an ecommerce business through AI-powered interfaces. Each server is standalone and can be used independently or combined for a complete solution.
+Each server is standalone and can be used independently or combined.
 
 ## 📦 Available Servers
 
@@ -337,14 +353,24 @@ async function createPaymentIntent(args) {
 }
 ```
 
-## 📊 Performance Considerations
+## Production Considerations
 
-### In Production:
+To take any of these servers beyond a demo, you need at minimum items 1, 2 and 5.
 
-1. **Replace In-Memory Storage**
+1. **Replace In-Memory Storage** *(required)*
+   - Every server holds state in a module-level `Map` that is lost on restart
    - Use PostgreSQL, MongoDB, or your preferred database
-   - Implement proper indexing
-   - Add caching layer (Redis)
+   - Implement proper indexing and add a caching layer (Redis)
+
+2. **Add Authentication & Authorization** *(required)*
+   - No server currently checks who is calling
+   - Any client that can reach the process can call every tool, including
+     `delete_product`, `refund_order`, and `refund_payment`
+
+3. **Replace Stubbed Integrations** *(required for payments/shipping)*
+   - `payment-processing-server` simulates Stripe; wire the real SDK before charging anyone
+   - `shipping-server` uses a hardcoded rate table and fabricates tracking numbers
+   - `analytics-server` returns fixed sample figures; point it at your real data warehouse
 
 2. **Add Rate Limiting**
    ```javascript
@@ -393,15 +419,42 @@ See the [Security Guide](../SECURITY.md) for detailed best practices.
 
 ## 🧪 Testing
 
-Each server can be tested individually:
+`smoke-test.mjs` boots every server, performs the MCP `initialize` handshake,
+lists its tools, asserts the expected tool count, and runs happy-path calls
+against the seeded data.
 
 ```bash
-# Test product catalog
+# Install dependencies for all servers first
+for dir in */; do (cd "$dir" && npm install); done
+
+node smoke-test.mjs
+```
+
+Expected output:
+
+```
+PASS  product-catalog-server (8 tools)
+PASS  order-processing-server (10 tools)
+PASS  customer-management-server (9 tools)
+PASS  payment-processing-server (9 tools)
+PASS  shipping-server (8 tools)
+PASS  analytics-server (8 tools)
+PASS  reviews-server (9 tools)
+PASS  promotions-server (10 tools)
+
+8 servers, 71 tools, 0 failures
+```
+
+It exits non-zero on failure, so it works as a CI gate. Note that it only covers
+happy paths against seeded data — it is not a substitute for unit tests on the
+logic you add when replacing the storage layer.
+
+To test a single server interactively, run it and connect with Claude Desktop or
+Postman Desktop:
+
+```bash
 cd product-catalog-server
 node mcpServer.js
-
-# In another terminal, use Claude Desktop or Postman Desktop
-# to test the tools
 ```
 
 ## 📚 Documentation

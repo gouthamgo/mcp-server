@@ -326,6 +326,10 @@ async function estimateDeliveryDate(args) {
   const { carrier, fromZip, toZip, shipDate } = args;
 
   const baseDate = shipDate ? new Date(shipDate) : new Date();
+  if (Number.isNaN(baseDate.getTime())) {
+    throw new Error(`Invalid shipDate: ${shipDate}. Expected an ISO date string.`);
+  }
+
   const transitDays = carrierRates[carrier] ?
     (carrier === 'dhl' ? 2 : carrier === 'fedex' ? 3 : carrier === 'ups' ? 4 : 5) : 5;
 
