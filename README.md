@@ -1,26 +1,18 @@
-# MCP Server Repository
+# MCP servers for commerce and Salesforce
 
-A comprehensive collection of Model Context Protocol (MCP) servers with complete documentation and best practices.
+These examples show how to expose an API as a tool that Claude or another Model Context Protocol client can call.
 
-![MCP Server Architecture](image.png)
+## Choose an example
 
-## 📚 Overview
+| Project | What it covers |
+| --- | --- |
+| [Salesforce Marketing Cloud](./postman-mcp-server/) | Connect a Node.js server to Marketing Cloud APIs. |
+| [E-commerce](./ecommerce-mcp-servers/) | Explore eight servers for products, orders, customers, payments, shipping, analytics, reviews and promotions. |
+| [Shopping assistant](./ai-shopping-assistant/) | Try virtual fitting with Python, Gradio and Hugging Face. |
 
-This repository contains **10 production-ready MCP server implementations** along with extensive documentation for building your own MCP servers:
+For a first implementation, start with the [build guide](HOW_TO_BUILD_MCP_SERVERS.md). Before connecting live services, review [security](SECURITY.md) and [testing](TESTING_GUIDE.md). Use sandbox credentials and sample data for tools that modify orders or issue refunds.
 
-**Demo Servers:**
-1. **AI Shopping Assistant** - Virtual try-on server using Gradio and HuggingFace
-2. **Salesforce Marketing Cloud Integration** - Node.js-based MCP server for SFMC APIs
-
-**Complete Ecommerce Suite (8 specialized servers):**
-3. **Product Catalog** - Product management, search, variants, inventory
-4. **Order Processing** - Order lifecycle, fulfillment, tracking, refunds
-5. **Customer Management** - CRM, loyalty programs, segmentation
-6. **Payment Processing** - Stripe-compatible payments and refunds
-7. **Shipping & Fulfillment** - Multi-carrier rates, labels, tracking
-8. **Analytics** - Sales reports, forecasting, business intelligence
-9. **Reviews & Ratings** - Product reviews, moderation, sentiment
-10. **Promotions & Discounts** - Promo codes, loyalty, automatic discounts
+![MCP server architecture](image.png)
 
 ## 🚀 Quick Start
 
@@ -134,11 +126,11 @@ output = client.predict(
 
 ---
 
-### 🛍️ Complete Ecommerce Suite (8 Production-Ready Servers)
+### 🛍️ Complete Ecommerce Suite (8 Servers)
 
 **Location:** `ecommerce-mcp-servers/`
 
-A comprehensive collection of specialized MCP servers providing all essential functionality for building complete ecommerce platforms. Each server is standalone and production-ready with detailed documentation.
+Each server covers one part of an e-commerce workflow. See the individual directories for configuration details.
 
 **[📖 Full Ecommerce Suite Documentation →](ecommerce-mcp-servers/README.md)**
 
@@ -466,7 +458,7 @@ mcp-server/
 - Extend with custom tools and integrations
 
 ### For Production
-- Production-ready server implementations
+- Server implementation examples
 - Docker deployment configurations
 - Testing and monitoring strategies
 
@@ -482,7 +474,7 @@ MIT License - see individual project files for details.
 
 ## 🔄 Recent Updates
 
-- **2025-11-18:** Added complete ecommerce MCP server suite (8 production-ready servers)
+- **2025-11-18:** Added complete ecommerce MCP server suite (8 servers)
   - Product Catalog Server - Product management with variants and inventory
   - Order Processing Server - Complete order lifecycle management
   - Customer Management Server - CRM with loyalty and segmentation
